@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: hika-gateway
+server:
+  address: 127.0.0.1
+  port: 8080
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never

@@ -1,0 +1,58 @@
+# Maven output; keep source directories and Wrapper files versioned.
+**/target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+/.cache/
+
+# Initializr duplicates; use the Maven Wrapper at repository root.
+/services/*/mvnw
+/services/*/mvnw.cmd
+/services/*/.mvn/
+/services/*/HELP.md
+
+# Local environment and logs.
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.log
+**/secrets/
+*.jks
+*.keystore
+*.p12
+*.pfx
+
+# JVM crash reports, heap dumps and temporary files.
+hs_err_pid*
+replay_pid*
+*.hprof
+*.dump
+*.dumpstream
+*.tmp
+*.swp
+*.swo
+*~
+
+# IDE metadata.
+.idea/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+.apt_generated/
+.springBeans
+.sts4-cache/
+.vscode/
+
+# Operating system files.
+.DS_Store
+Thumbs.db
+
+# Local design documents.
+/docs/
+/AGENTS.md

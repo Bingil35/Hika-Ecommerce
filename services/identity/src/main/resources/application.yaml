@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: hika-identity
+server:
+  address: 127.0.0.1
+  port: 8081
+  shutdown: graceful
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
