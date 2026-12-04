@@ -1,0 +1,25 @@
+[
+  {
+    "schema": "schemas/error-response.v1.schema.json",
+    "fixtures": "fixtures/error"
+  },
+  {
+    "openapi": "openapi/identity-public.yaml",
+    "component": "RegisterRequest",
+    "fixtures": "fixtures/identity-register"
+  },
+  {
+    "openapi": "openapi/identity-public.yaml",
+    "component": "LoginRequest",
+    "fixtures": "fixtures/identity-login"
+  },
+  {
+    "openapi": "openapi/marketplace-internal.yaml",
+    "component": "ResolveVariantsRequest",
+    "fixtures": "fixtures/catalog-resolve"
+  },
+  {
+    "schema": "events/identity/account.suspended.v1.schema.json",
+    "fixtures": "fixtures/account-suspended"
+  }
+]

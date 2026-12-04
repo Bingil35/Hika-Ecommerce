@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info:
+  title: Identity internal API draft
+  version: 0.1.0
+  description: Planned caller to internal Gateway to Identity. Denied on public listener. No endpoint or JWT issuer is implemented here.
+x-implementation-status: planned
+x-owner: identity
+x-gateway: internal
+servers:
+  - url: /
+security:
+  - serviceBearer: []
+paths:
+  /internal/v1/accounts/{userId}/status:
+    get:
+      operationId: accountStatus
+      x-required-service-scope: identity:account:read
+      x-consumers: [commerce, marketplace, payment, intelligence, notification]
+      parameters:
+        - $ref: ./common.yaml#/components/parameters/CorrelationId
+        - in: path
+          name: userId
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Account state from Identity authority. Freshness policy awaits OQ-06.
+          headers:
+            X-Correlation-Id:
+              $ref: ./common.yaml#/components/headers/CorrelationId
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountStatus'
+        '401':
+          $ref: ./common.yaml#/components/responses/Error
+        '403':
+          $ref: ./common.yaml#/components/responses/Error
+        '404':
+          $ref: ./common.yaml#/components/responses/Error
+        '503':
+          $ref: ./common.yaml#/components/responses/Error
+components:
+  securitySchemes:
+    serviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    AccountStatus:
+      type: object
+      additionalProperties: false
+      required: [user_id, status, status_version]
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        status:
+          enum: [ACTIVE, INACTIVE, SUSPENDED]
+        status_version:
+          type: integer
+          minimum: 1

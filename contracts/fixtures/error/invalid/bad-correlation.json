@@ -1,0 +1,6 @@
+{
+  "code": "BAD_REQUEST",
+  "message": "The request is malformed.",
+  "details": [],
+  "correlation_id": "not-a-uuid"
+}

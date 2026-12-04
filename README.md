@@ -8,6 +8,9 @@
 ├── mvnw                # Wrapper cho Linux/macOS
 ├── mvnw.cmd            # Wrapper cho Windows
 ├── pom.xml             # Parent POM và danh sách module
+├── .github/workflows/  # CI build và test
+├── contracts/          # OpenAPI, event schemas và contract tests
+├── libs/               # Error/correlation và adapter kỹ thuật dùng chung
 └── services/
     ├── gateway/        # API Gateway
     ├── identity/       # Tài khoản và phân quyền
@@ -32,6 +35,12 @@ Các lệnh bên dưới chạy tại thư mục gốc bằng PowerShell. Trên 
 
 ```powershell
 .\mvnw.cmd clean package
+```
+
+Định dạng Java trước khi build nếu Spotless báo lỗi:
+
+```powershell
+.\mvnw.cmd spotless:apply
 ```
 
 ## Test

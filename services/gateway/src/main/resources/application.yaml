@@ -13,3 +13,10 @@ management:
   endpoint:
     health:
       show-details: never
+logging:
+  structured:
+    format:
+      console: ecs
+    json:
+      add:
+        environment: ${HIKA_ENVIRONMENT:local}

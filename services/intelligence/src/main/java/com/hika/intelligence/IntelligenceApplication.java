@@ -1,13 +1,15 @@
 package com.hika.intelligence;
 
+import com.hika.platform.servlet.ServletPlatformConfiguration;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Import;
 
 @SpringBootApplication
+@Import(ServletPlatformConfiguration.class)
 public class IntelligenceApplication {
 
-	public static void main(String[] args) {
-		SpringApplication.run(IntelligenceApplication.class, args);
-	}
-
+  public static void main(String[] args) {
+    SpringApplication.run(IntelligenceApplication.class, args);
+  }
 }

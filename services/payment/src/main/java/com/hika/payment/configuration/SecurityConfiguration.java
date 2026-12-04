@@ -1,5 +1,6 @@
 package com.hika.payment.configuration;
 
+import com.hika.platform.servlet.ServletErrors;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -9,14 +10,20 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfiguration {
-    @Bean
-    SecurityFilterChain security(HttpSecurity http) throws Exception {
-        http.authorizeHttpRequests(auth -> {
-            auth.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll();
-            auth.anyRequest().denyAll();
-        });
-        http.httpBasic(AbstractHttpConfigurer::disable);
-        http.formLogin(AbstractHttpConfigurer::disable);
-        return http.build();
-    }
+  @Bean
+  SecurityFilterChain security(HttpSecurity http, ServletErrors errors) throws Exception {
+    http.authorizeHttpRequests(auth -> {
+      auth.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll();
+      auth.anyRequest().denyAll();
+    });
+    http.httpBasic(AbstractHttpConfigurer::disable);
+    http.formLogin(AbstractHttpConfigurer::disable);
+    http.exceptionHandling(handling ->
+        handling
+            .authenticationEntryPoint(
+                (request, response, exception) -> errors.write(request, response, 401))
+            .accessDeniedHandler(
+                (request, response, exception) -> errors.write(request, response, 403)));
+    return http.build();
+  }
 }

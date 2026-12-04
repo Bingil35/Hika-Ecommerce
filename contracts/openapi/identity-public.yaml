@@ -1,0 +1,109 @@
+openapi: 3.1.0
+info:
+  title: Identity public API draft
+  version: 0.1.0
+  description: Planned API via public Gateway. No auth endpoint is implemented in step 16. Session/token transport awaits ADR-009; do not generate clients yet.
+x-implementation-status: planned
+x-owner: identity
+x-gateway: public
+servers:
+  - url: /
+paths:
+  /api/v1/auth/register:
+    post:
+      operationId: register
+      security: []
+      parameters:
+        - $ref: ./common.yaml#/components/parameters/CorrelationId
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+      responses:
+        '201':
+          description: User registered; password hashing and persistence are not implemented yet.
+          headers:
+            X-Correlation-Id:
+              $ref: ./common.yaml#/components/headers/CorrelationId
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSelf'
+        '400':
+          $ref: ./common.yaml#/components/responses/Error
+        '409':
+          $ref: ./common.yaml#/components/responses/Error
+        '422':
+          $ref: ./common.yaml#/components/responses/Error
+        '429':
+          $ref: ./common.yaml#/components/responses/Error
+        '503':
+          $ref: ./common.yaml#/components/responses/Error
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      security: []
+      parameters:
+        - $ref: ./common.yaml#/components/parameters/CorrelationId
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentication succeeded. Cookie/token response body and headers intentionally remain draft until ADR-009 is accepted.
+          headers:
+            X-Correlation-Id:
+              $ref: ./common.yaml#/components/headers/CorrelationId
+        '400':
+          $ref: ./common.yaml#/components/responses/Error
+        '401':
+          $ref: ./common.yaml#/components/responses/Error
+        '422':
+          $ref: ./common.yaml#/components/responses/Error
+        '429':
+          $ref: ./common.yaml#/components/responses/Error
+        '503':
+          $ref: ./common.yaml#/components/responses/Error
+components:
+  schemas:
+    RegisterRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+          writeOnly: true
+          description: Transport shape only; password strength policy is not decided by this fixture.
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+          writeOnly: true
+    UserSelf:
+      type: object
+      additionalProperties: false
+      required: [user_id, email]
+      properties:
+        user_id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email

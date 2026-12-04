@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://hika.example/contracts/events/identity/account.suspended.v1.schema.json",
+  "x-implementation-status": "planned-no-publisher",
+  "allOf": [
+    {
+      "$ref": "../envelope.v1.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "event_type": {
+          "const": "account.suspended"
+        },
+        "producer": {
+          "const": "identity"
+        },
+        "aggregate_type": {
+          "const": "user"
+        },
+        "payload": {
+          "type": "object",
+          "required": [
+            "user_id",
+            "status",
+            "status_version"
+          ],
+          "properties": {
+            "user_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "status": {
+              "const": "SUSPENDED"
+            },
+            "status_version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "additionalProperties": true
+        }
+      }
+    }
+  ]
+}

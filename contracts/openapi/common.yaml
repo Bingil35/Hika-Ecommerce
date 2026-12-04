@@ -1,0 +1,34 @@
+openapi: 3.1.0
+info:
+  title: Hika technical response components
+  version: 1.0.0
+paths: {}
+components:
+  parameters:
+    CorrelationId:
+      in: header
+      name: X-Correlation-Id
+      required: false
+      description: Canonical UUID; missing, repeated or invalid values are replaced.
+      schema:
+        type: string
+        format: uuid
+  headers:
+    CorrelationId:
+      required: true
+      schema:
+        type: string
+        format: uuid
+  schemas:
+    ErrorResponse:
+      $ref: ../schemas/error-response.v1.schema.json
+  responses:
+    Error:
+      description: Standard safe error; code and correlation_id identify the failure.
+      headers:
+        X-Correlation-Id:
+          $ref: '#/components/headers/CorrelationId'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
