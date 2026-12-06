@@ -18,6 +18,7 @@
 **/.env.*
 !**/.env.example
 *.log
+*.log.*
 **/secrets/
 *.jks
 *.keystore

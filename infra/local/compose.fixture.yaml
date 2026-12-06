@@ -1,0 +1,18 @@
+# Explicit, local-only integration fixture; never enable in a deployed environment.
+services:
+  public-gateway:
+    environment:
+      SPRING_PROFILES_ACTIVE: container,gateway-public,integration-fixture
+  internal-gateway:
+    environment:
+      SPRING_PROFILES_ACTIVE: container,gateway-internal,integration-fixture
+      HIKA_FIXTURE_CALLER_TOKEN: ${HIKA_FIXTURE_CALLER_TOKEN:?Generate a local fixture caller token}
+      HIKA_FIXTURE_UPSTREAM_TOKEN: ${HIKA_FIXTURE_UPSTREAM_TOKEN:?Generate a local fixture upstream token}
+  identity:
+    environment:
+      SPRING_PROFILES_ACTIVE: container,bootstrap,integration-fixture
+      HIKA_FIXTURE_CALLER_TOKEN: ${HIKA_FIXTURE_CALLER_TOKEN:?Generate a local fixture caller token}
+  marketplace:
+    environment:
+      SPRING_PROFILES_ACTIVE: container,integration-fixture
+      HIKA_FIXTURE_UPSTREAM_TOKEN: ${HIKA_FIXTURE_UPSTREAM_TOKEN:?Generate a local fixture upstream token}

@@ -11,6 +11,7 @@
 ├── .github/workflows/  # CI build và test
 ├── contracts/          # OpenAPI, event schemas và contract tests
 ├── libs/               # Error/correlation và adapter kỹ thuật dùng chung
+├── infra/              # Dockerfile, Compose và scripts local
 └── services/
     ├── gateway/        # API Gateway
     ├── identity/       # Tài khoản và phân quyền
@@ -25,6 +26,7 @@
 
 - JDK 25.
 - Git.
+- Docker Engine Linux đang chạy và Docker Compose nếu dùng container.
 - Cấu hình `JAVA_HOME` và JDK của IDE về Java 25.
 
 Project sử dụng Maven Wrapper, không cần cài Maven riêng. Lần build đầu cần kết nối Internet để tải dependency.
@@ -48,3 +50,7 @@ Các lệnh bên dưới chạy tại thư mục gốc bằng PowerShell. Trên 
 ```powershell
 .\mvnw.cmd test
 ```
+
+## Docker local
+
+[Build, chạy và kiểm tra containers](infra/local/README.md).

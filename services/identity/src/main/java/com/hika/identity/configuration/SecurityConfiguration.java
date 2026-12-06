@@ -17,7 +17,15 @@ public class SecurityConfiguration {
       throws Exception {
     boolean bootstrap = environment.acceptsProfiles(Profiles.of("bootstrap"));
     http.authorizeHttpRequests(auth -> {
-      auth.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll();
+      auth.requestMatchers(
+              HttpMethod.GET,
+              "/actuator/health",
+              "/actuator/health/liveness",
+              "/actuator/health/readiness")
+          .permitAll();
+      if (environment.acceptsProfiles(Profiles.of("integration-fixture"))) {
+        auth.requestMatchers(HttpMethod.GET, "/api/v1/dev/identity/marketplace-ping").permitAll();
+      }
       if (bootstrap) {
         auth.requestMatchers(HttpMethod.GET, "/api/v1/dev/identity/ping").permitAll();
       }

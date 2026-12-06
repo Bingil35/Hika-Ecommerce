@@ -24,6 +24,20 @@ jobs:
             .mvn/wrapper/maven-wrapper.properties
       - name: Verify build, formatting and contracts
         run: ./mvnw --batch-mode --no-transfer-progress verify
+      - name: Prepare local fixture credentials
+        id: fixture_env
+        shell: pwsh
+        run: ./infra/local/Initialize-FixtureEnv.ps1
+      - name: Build container integration images
+        env:
+          HIKA_BUILD_REVISION: ${{ github.sha }}
+        run: docker compose --env-file infra/local/.env -f infra/local/compose.yaml build
+      - name: Check container boundaries
+        shell: pwsh
+        run: ./infra/local/Test-Boundaries.ps1
+      - name: Stop local containers
+        if: always() && steps.fixture_env.outcome == 'success'
+        run: docker compose --env-file infra/local/.env -f infra/local/compose.yaml -f infra/local/compose.fixture.yaml down
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6

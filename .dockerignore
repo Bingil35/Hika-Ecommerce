@@ -1,0 +1,22 @@
+# Runtime build context: Dockerfile and executable JARs only.
+**
+!infra/
+!infra/docker/
+!infra/docker/Dockerfile
+!services/
+!services/*/
+!services/*/target/
+!services/gateway/target/gateway-*.jar
+!services/identity/target/identity-*.jar
+!services/marketplace/target/marketplace-*.jar
+!services/commerce/target/commerce-*.jar
+!services/payment/target/payment-*.jar
+!services/intelligence/target/intelligence-*.jar
+!services/notification/target/notification-*.jar
+
+# Supplemental artifacts are not runtime inputs.
+services/*/target/*-sources.jar
+services/*/target/*-test-sources.jar
+services/*/target/*-javadoc.jar
+services/*/target/*-tests.jar
+services/*/target/*-plain.jar

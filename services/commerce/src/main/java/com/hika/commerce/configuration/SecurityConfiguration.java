@@ -13,7 +13,12 @@ public class SecurityConfiguration {
   @Bean
   SecurityFilterChain security(HttpSecurity http, ServletErrors errors) throws Exception {
     http.authorizeHttpRequests(auth -> {
-      auth.requestMatchers(HttpMethod.GET, "/actuator/health").permitAll();
+      auth.requestMatchers(
+              HttpMethod.GET,
+              "/actuator/health",
+              "/actuator/health/liveness",
+              "/actuator/health/readiness")
+          .permitAll();
       auth.anyRequest().denyAll();
     });
     http.httpBasic(AbstractHttpConfigurer::disable);

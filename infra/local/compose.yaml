@@ -1,0 +1,69 @@
+name: ${COMPOSE_PROJECT_NAME:-hika-local}
+x-runtime: &runtime
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp:size=128m,mode=1777
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  stop_grace_period: 30s
+  environment: &environment
+    HIKA_ENVIRONMENT: local-container
+services:
+  public-gateway:
+    <<: *runtime
+    image: hika/gateway:${HIKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        SERVICE: gateway
+        BUILD_REVISION: ${HIKA_BUILD_REVISION:-unknown}
+    environment:
+      <<: *environment
+      SPRING_PROFILES_ACTIVE: container,gateway-public
+    ports:
+      - "127.0.0.1:${HIKA_PUBLIC_PORT:-8080}:8080"
+    networks: [edge, identity-ingress]
+    depends_on:
+      identity: {condition: service_healthy}
+  internal-gateway:
+    <<: *runtime
+    image: hika/gateway:${HIKA_IMAGE_TAG:-local}
+    environment:
+      <<: *environment
+      SPRING_PROFILES_ACTIVE: container,gateway-internal
+    networks: [identity-caller, marketplace-ingress]
+    depends_on:
+      marketplace: {condition: service_healthy}
+  identity:
+    <<: *runtime
+    image: hika/identity:${HIKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        SERVICE: identity
+        BUILD_REVISION: ${HIKA_BUILD_REVISION:-unknown}
+    environment:
+      <<: *environment
+      SPRING_PROFILES_ACTIVE: container
+    networks: [identity-ingress, identity-caller]
+  marketplace:
+    <<: *runtime
+    image: hika/marketplace:${HIKA_IMAGE_TAG:-local}
+    build:
+      context: ../..
+      dockerfile: infra/docker/Dockerfile
+      args:
+        SERVICE: marketplace
+        BUILD_REVISION: ${HIKA_BUILD_REVISION:-unknown}
+    environment:
+      <<: *environment
+      SPRING_PROFILES_ACTIVE: container
+    networks: [marketplace-ingress]
+networks:
+  edge: {}
+  identity-ingress: {internal: true}
+  identity-caller: {internal: true}
+  marketplace-ingress: {internal: true}
